@@ -4,7 +4,7 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
 import FooterLine, { COPYRIGHT, EMAIL } from '../components/FooterLine.jsx';
-import { ArrowRight } from '../components/Icons.jsx';
+import { NextCase } from './CaseStudy.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import { CountUp, SplitWords } from '../components/Motion.jsx';
 
@@ -103,14 +103,7 @@ export default function MedicareCaseStudy() {
       </main>
 
       <footer id="contact" className="contact-strip">
-        <Link className="next-case" to="/#work">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <p className="eyebrow">NEXT CASE STUDY</p>
-            <p className="next-case__name" data-reveal>VASCAN</p>
-            <p className="body-sm">four products, one art-tech ecosystem</p>
-          </div>
-          <ArrowRight />
-        </Link>
+        <NextCase slug="vascan" />
         <FooterLine>
           <p>{COPYRIGHT}</p>
           <a href={`mailto:${EMAIL}`} style={{ textDecoration: 'none' }}>{EMAIL.toUpperCase()}</a>

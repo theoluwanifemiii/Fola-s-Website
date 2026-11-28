@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
 
-/**
- * current: 'work' | 'about' | 'corner' | undefined
- * talkHref: where LET'S TALK points (defaults to this page's #contact)
- */
+
 export default function SiteHeader({ current, talkHref = '#contact' }) {
   const aria = (key) => (current === key ? { 'aria-current': 'page' } : {});
   return (
     <header className="site-header">
-      <Link className="logo" to="/">FỌLÁBÒMÍ.</Link>
+      <Link className="logo" to="/" aria-label="Fọlábòmí Àmọ̀ó, home">
+        <img src="/img/logo.png" width="111" height="25" alt="Fọlábòmí Àmọ̀ó" />
+      </Link>
       <nav className="nav" aria-label="Main">
         <Link className="nav__link" to="/#work" {...aria('work')}>WORK</Link>
         <Link className="nav__link" to="/about" {...aria('about')}>ABOUT</Link>

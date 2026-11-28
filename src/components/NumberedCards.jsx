@@ -1,4 +1,3 @@
-/** Grid of 01–04 cards used by "How I work" and "What I worked on". */
 export default function NumberedCards({ items }) {
   return (
     <div className="grid-cards" data-reveal="stagger">

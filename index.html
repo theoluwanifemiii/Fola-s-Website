@@ -8,8 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<style>
+  /* Dark cover until the JS preloader takes over, so the first frame isn't a white flash */
+  @media (prefers-reduced-motion: no-preference) {
+    #boot { position: fixed; inset: 0; z-index: 1001; background: #111; }
+  }
+</style>
 </head>
 <body>
+<div id="boot" aria-hidden="true"></div>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>

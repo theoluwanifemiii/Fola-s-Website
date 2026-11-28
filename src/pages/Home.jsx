@@ -82,7 +82,7 @@ function SelectedWork() {
         </p>
       </div>
 
-      <div className="grid-cards" style={{ '--min': '520px', '--gap': '20px', '--step': '120ms' }} data-reveal="stagger">
+      <div className="grid-cards work-grid" style={{ '--gap': '20px', '--step': '120ms' }} data-reveal="stagger">
         <WorkCard
           to="/work/medicare"
           tags={['PRODUCT MARKETING', 'USER RESEARCH', 'APP OPS']}
@@ -97,25 +97,20 @@ function SelectedWork() {
         />
 
         <WorkCard
-          to="/#work"
+          to="/work/vascan"
           tags={['CO-FOUNDER', 'PRODUCT OWNERSHIP', 'GROWTH']}
           title="VASCAN"
           text="four products, one art-tech ecosystem. 150+ businesses, 900+ creatives and 2,500+ artworks on the platform."
           media={
-            <div className="work-card__media">
-              <Ghost>VASCAN</Ghost>
-              <div className="tile-grid">
-                <span className="tile">SHOP</span>
-                <span className="tile">FOR CRE8IVES</span>
-                <span className="tile">FOR BUSINESSES</span>
-                <span className="tile tile--solid">ART DEALER</span>
-              </div>
+            <div className="work-card__media work-card__media--photo work-card__media--pair">
+              <img src="/img/vascan-gallery.jpg" alt="In a vascan t-shirt between two paintings at a gallery" style={{ objectPosition: '50% 55%' }} loading="lazy" />
+              <img src="/img/vascan-sculpture.jpg" alt="Looking up at a metal giraffe sculpture at an art fair" style={{ objectPosition: '50% 45%' }} loading="lazy" />
             </div>
           }
         />
 
         <WorkCard
-          to="/#work"
+          to="/work/halvest"
           tags={['BUSINESS OPERATIONS', 'PROJECT DELIVERY', 'FINTECH']}
           title="HALVEST"
           text="a fintech website redesign, run from first requirements to final handover, with leadership and an outside vendor kept in step."
@@ -136,7 +131,7 @@ function SelectedWork() {
         />
 
         <WorkCard
-          to="/#work"
+          to="/work/a-blank-canvas"
           tags={['CO-FOUNDER', 'CONTENT STRATEGY', 'COMMUNITY']}
           title="A BLANK CANVAS"
           text="an art media platform of articles, interviews, podcasts and webinars. 25,000+ reads in 2026, up from 15,000+ in 2025."

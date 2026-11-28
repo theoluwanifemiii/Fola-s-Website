@@ -5,7 +5,7 @@ export function Tag({ children, size = 'md', solid, accent, href }) {
   return href ? <a className={cls} href={href}>{children}</a> : <span className={cls}>{children}</span>;
 }
 
-/** A wrapping row of tags. The first item can be made solid with `solidFirst`. */
+
 export function TagList({ items, size, solidFirst, reveal = true }) {
   return (
     <div className="tags" data-reveal={reveal ? 'stagger' : undefined}>

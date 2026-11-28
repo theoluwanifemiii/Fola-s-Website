@@ -1,12 +1,9 @@
-/* Fọlábòmí — Direction D (Name Tag Collage)
-   Tokens first; every page shares these components. */
-
 :root {
   --ink: #111111;
   --paper: #FFFFFF;
-  --stone: #F2F1EE;      /* ghost words, current nav, card grounds */
-  --stone-2: #E4E2DC;    /* ghost words on stone */
-  --accent: #C8322B;     /* swap: #1D4535 · #1E2F4D · #111111 */
+  --stone: #F2F1EE;      
+  --stone-2: #E4E2DC;    
+  --accent: #C8322B;     
   --accent-on-dark: #F2827A;
   --muted-on-dark: #CFCDC8;
   --rule-on-dark: #3A3936;
@@ -39,7 +36,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
-/* ---------- Layout ---------- */
 
 .intro { position: relative; overflow: hidden; }
 
@@ -84,7 +80,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .dark a { color: var(--paper); }
 .dark a:hover { color: var(--accent-on-dark); }
 
-/* ---------- Header / nav ---------- */
+
 
 .site-header {
   position: relative;
@@ -96,12 +92,8 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   gap: 12px 32px;
 }
 
-.logo {
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo img { display: block; height: 25px; width: auto; }
 
 .nav { display: flex; flex-wrap: wrap; gap: 6px; }
 
@@ -118,8 +110,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .nav__link[aria-current="page"] { background: var(--stone); }
 .nav__link--cta { background: var(--ink); color: var(--paper); }
 .nav__link--cta:hover { color: var(--paper); background: var(--accent); border-color: var(--accent); }
-
-/* ---------- Type ---------- */
 
 .marker {
   font-family: var(--font-marker);
@@ -220,7 +210,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   text-decoration: none;
 }
 
-/* Rotated accent label ("HELLO my name is", "AKA FỌLÁ", "NOW") */
+
 .sticker {
   position: absolute;
   display: inline-flex;
@@ -234,8 +224,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   border-radius: 6px;
   box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.5);
 }
-
-/* ---------- Cards / lists ---------- */
 
 .card {
   border: 1px solid var(--ink);
@@ -265,7 +253,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .rows > li { padding: 20px; border-bottom: 1px solid var(--ink); }
 .rows > li:last-child { border-bottom: 0; }
 
-/* ---------- Footer ---------- */
 
 .footer-line {
   display: flex;
@@ -279,9 +266,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .dark .footer-line { border-top-color: var(--rule-on-dark); color: var(--muted-on-dark); }
 
-/* =========================================================
-   HOME
-   ========================================================= */
 
 .hero { min-height: 900px; display: flex; flex-direction: column; }
 .hero .ghost { --ghost-size: clamp(64px, 15.5vw, 240px); }
@@ -361,7 +345,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
 .hero__scroll { position: relative; align-self: center; margin-bottom: 24px; font-weight: 600; }
 
-/* Work cards */
 .work-card {
   display: flex;
   flex-direction: column;
@@ -385,6 +368,9 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   padding: 24px;
 }
 .work-card__media--photo { padding: 0; }
+.work-card__media--pair { flex-direction: row; gap: 0; }
+.work-card__media--pair img { width: 50%; min-width: 0; }
+.work-card__media--pair img + img { border-left: 1px solid var(--ink); }
 .work-card__media img {
   width: 100%;
   height: 100%;
@@ -464,7 +450,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   max-width: 12ch;
 }
 
-/* Contact (home) */
 .contact { position: relative; overflow: hidden; padding: clamp(80px, 9vw, 140px) var(--gutter) 32px; }
 .contact .ghost { top: 24px; --ghost-size: clamp(80px, 17vw, 260px); color: var(--ghost-on-dark); }
 .contact__inner {
@@ -494,9 +479,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .contact .footer-line { position: relative; margin-top: var(--space-section); }
 
-/* =========================================================
-   INNER PAGES (about, case study, corner)
-   ========================================================= */
 
 .page-intro {
   position: relative;
@@ -523,7 +505,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .portrait .photo { aspect-ratio: 4 / 5; object-position: 45% 30%; }
 .portrait .sticker { left: -14px; bottom: 28px; transform: rotate(-6deg); }
 
-/* Timeline */
+
 .timeline > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; }
 .timeline__num { font-weight: 800; font-size: 14px; width: 32px; }
 .timeline__role {
@@ -558,7 +540,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .contact-strip .footer-line { margin-top: 48px; }
 
-/* Case study */
+
 .case-intro {
   position: relative;
   padding: clamp(72px, 9vw, 140px) var(--gutter) 0;
@@ -569,7 +551,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .case-intro .marker { font-size: 30px; }
 .case-title {
   font-weight: 800;
-  font-size: clamp(44px, 6.6vw, 104px);
+  font-size: clamp(36px, 6.6vw, 104px);
   line-height: 0.9;
   letter-spacing: -0.05em;
   max-width: 16ch;
@@ -605,6 +587,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
 .photo-pair { padding: clamp(48px, 5vw, 80px) var(--gutter) 0; }
 .photo-pair .photo { aspect-ratio: 4 / 3; filter: grayscale(1); }
+.photo-pair--square .photo { aspect-ratio: 1 / 1; }
 
 .outcomes__stat { display: flex; flex-direction: column; gap: 8px; }
 .outcomes__stat .h-block { margin-bottom: 16px; }
@@ -612,6 +595,33 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
 .lesson { margin-top: var(--space-section); display: flex; flex-direction: column; gap: 24px; }
 .lesson .marker { font-size: 30px; }
+
+.stat-grid { --gap: 12px; margin-bottom: 8px; }
+.stat__num {
+  font-weight: 800;
+  font-size: clamp(52px, 6vw, 92px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.press-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 880px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+}
+.press-card:hover { background: var(--stone); color: var(--ink); }
+.press-card__title {
+  font-weight: 800;
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
 
 .next-case {
   display: flex;
@@ -630,7 +640,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   letter-spacing: -0.06em;
 }
 
-/* Corner */
+
 .corner-intro { align-items: flex-end; gap: 40px clamp(32px, 5vw, 80px); }
 .corner-intro .page-intro__main { flex-basis: 620px; gap: 20px; }
 .corner-title {
@@ -658,7 +668,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   max-width: 16ch;
 }
 
-.shelf { --min: 170px; --gap: 32px 16px; }
+.shelf { --min: 150px; --gap: 32px 16px; }
 .book { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); }
 .book__cover {
   --bg: var(--paper);
@@ -685,6 +695,8 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   font-size: 10px;
   font-weight: 700;
 }
+.book__cover--more { border-style: dashed; }
+.book:hover .book__cover--more { background: var(--stone); }
 .book__title { font-weight: 800; font-size: 22px; line-height: 0.95; letter-spacing: -0.03em; }
 .book__author { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; }
 .book__caption { display: flex; flex-direction: column; gap: 2px; }
@@ -725,6 +737,21 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .archive__desc { flex: 1 1 340px; font-size: 14px; line-height: 1.55; max-width: 46ch; }
 .archive__row .tag { min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
 
+.recent__head { margin: clamp(48px, 5vw, 72px) 0 20px; }
+.recent > li { padding: 0; }
+.recent a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.recent a:hover { background: var(--stone); color: var(--ink); }
+.recent__title { flex: 1 1 280px; font-weight: 700; font-size: clamp(16px, 1.4vw, 19px); }
+.recent__date { font-size: 12px; font-weight: 600; white-space: nowrap; }
+
 .confession { padding: var(--space-section) var(--gutter) 32px; }
 .confession .marker { display: inline-block; font-size: 30px; margin-bottom: 20px; }
 .confession .footer-line { margin-top: 64px; }
@@ -734,4 +761,9 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   .name-tag__hello { font-size: 28px; }
   .name-tag__sub { font-size: 12px; }
   .name-tag__name { font-size: 22px; }
+}
+
+.work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .work-grid { grid-template-columns: 1fr; }
 }

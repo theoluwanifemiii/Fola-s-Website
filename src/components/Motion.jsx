@@ -1,16 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Watches every [data-reveal] element on the current page and adds .is-in when it
- * scrolls into view. Children of data-reveal="stagger" get an index (--i) so they
- * arrive one after another. Also publishes scroll position as --sy for parallax.
- */
-export function MotionManager() {
-  const { pathname } = useLocation();
+export function MotionManager({ pathname }) {
 
   useEffect(() => {
     const els = document.querySelectorAll('[data-reveal]');
@@ -99,8 +92,8 @@ export function CountUp({ to, duration = 1200 }) {
   }, [to, duration]);
 
   return (
-    <span ref={ref} aria-label={String(to)}>
-      <span aria-hidden="true">{value}</span>
+    <span ref={ref} aria-label={to.toLocaleString('en-US')}>
+      <span aria-hidden="true">{value.toLocaleString('en-US')}</span>
     </span>
   );
 }
@@ -117,8 +110,6 @@ export function SplitWords({ text, as: Tag = 'p', className }) {
     </Tag>
   );
 }
-
-/** Lets a decorative element (the name tag) be picked up and moved with mouse or touch. */
 export function useDraggable() {
   const ref = useRef(null);
 
