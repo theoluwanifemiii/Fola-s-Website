@@ -767,3 +767,34 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: 1fr; }
 }
+
+/* Copywriting portfolio */
+.art { display: flex; flex-direction: column; border: 1px solid var(--ink); text-decoration: none; color: var(--ink); background: var(--paper); }
+.art:hover { color: var(--ink); }
+.art img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-bottom: 1px solid var(--ink); }
+.art__body { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 18px; flex: 1; }
+.art__body .work-card__cta { margin-top: auto; padding-top: 6px; }
+.art:hover .work-card__cta { color: var(--accent); }
+
+.samples { border: 1px solid var(--ink); }
+.sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px clamp(24px, 4vw, 56px);
+  align-items: flex-start;
+  padding: clamp(20px, 2.6vw, 36px);
+  border-bottom: 1px solid var(--ink);
+}
+.samples > .sample:last-child { border-bottom: 0; }
+.sample__img { flex: 0 1 340px; width: 340px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border: 1px solid var(--ink); }
+.sample:not(:has(.sample__img)) .sample__body { max-width: 760px; }
+.sample__body { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.sample__title { font-weight: 800; font-size: clamp(26px, 3vw, 44px); line-height: 0.98; letter-spacing: -0.035em; }
+.sample__outlet { margin-top: -4px; }
+.sample__quote { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; max-width: 46ch; }
+.sample--wide { border: 1px solid var(--ink); }
+.sample--wide .sample__img { flex-basis: 520px; width: 520px; aspect-ratio: 16 / 9; }
+
+.teaser-tile { display: block; border: 1px solid var(--ink); overflow: hidden; }
+.teaser-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: scale 0.7s var(--ease-out); }
+.teaser-tile:hover img { scale: 1.05; }

@@ -7,6 +7,7 @@ import About from './pages/About.jsx';
 import Corner from './pages/Corner.jsx';
 import MedicareCaseStudy from './pages/MedicareCaseStudy.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
+import Writing from './pages/Writing.jsx';
 
 export default function App() {
   // `shown` lags the URL during a transition: the old page stays up until the curtain covers it.
@@ -19,6 +20,7 @@ export default function App() {
         <Routes location={shown}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/writing" element={<Writing />} />
           <Route path="/corner" element={<Corner />} />
           <Route path="/work/medicare" element={<MedicareCaseStudy />} />
           <Route path="/work/:slug" element={<CaseStudy />} />

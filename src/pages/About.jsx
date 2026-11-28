@@ -2,20 +2,21 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
-import FooterLine, { COPYRIGHT, EMAIL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, EMAIL, LINKEDIN_URL, CV_URL } from '../components/FooterLine.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { Link } from 'react-router-dom';
 import usePageTitle from '../components/usePageTitle.js';
 import { SplitWords } from '../components/Motion.jsx';
 
 const TIMELINE = [
-  { role: 'AUDIT TRAINEE', text: 'auditing firm. financial analysis, reporting and the importance of getting the details right.', years: '[YEARS]' },
-  { role: 'RESEARCH ANALYST', text: 'financial services. investment research and structured thinking.', years: '[YEARS]' },
-  { role: 'WRITER & COPYWRITER', text: 'technology, insurance and financial services. ux writing, articles and campaigns.', years: '[YEARS]' },
-  { role: 'PRAMIE TECHNOLOGIES', text: 'co-founder, product & operations lead, editor of the pramie pub.', years: '[YEARS]' },
-  { role: 'VASCAN', text: 'co-founder, product & growth leadership across a four-product art-tech ecosystem.', years: '[YEARS]' },
-  { role: 'HALVEST', text: 'business & operations manager, working closely with leadership on planning and delivery.', years: '[YEARS]' },
-  { role: 'MEDICARE SUPPLY CHAIN', text: 'product marketing & app operations manager. a b2b pharma marketplace, 0 to 1.', current: true },
+  { role: 'MERISTEM SECURITIES', text: 'junior investment research analyst. financial analysis and structured thinking.', years: 'JAN – SEP 2017' },
+  { role: 'AHMED ZAKARI & CO', text: 'audit trainee. reporting, and the importance of getting the details right.', years: 'NOV 2018 – DEC 2019' },
+  { role: 'PRAMIE TECHNOLOGIES', text: 'co-founder, operations & product lead, and editor of the pramie pub.', years: 'DEC 2019 – DEC 2023' },
+  { role: 'ETAP DIGITAL', text: 'copy & content writer for product and ux. insurance campaigns and customer education.', years: 'JUN – DEC 2022' },
+  { role: 'VASCAN', text: 'co-founder, chief marketing officer & product owner across a four-product art-tech ecosystem.', years: 'NOV 2022 – NOW', current: true },
+  { role: 'HALVEST', text: 'business & operations manager, working closely with leadership on planning and delivery.', years: 'MAR 2024 – DEC 2025' },
+  { role: 'GRUBS AND FOODS AGRO-TECH', text: 'operations manager.', years: 'MAR – DEC 2025' },
+  { role: 'MEDICARE SUPPLY CHAIN', text: 'product marketing & app operations manager. a b2b pharma marketplace, 0 to 1.', years: 'JAN 2026 – NOW', current: true },
 ];
 
 const HABITS = [
@@ -64,7 +65,7 @@ export default function About() {
                 <span className="timeline__num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="timeline__role">{step.role}</span>
                 <span className="timeline__desc">{step.text}</span>
-                {step.current ? <Tag size="xs" accent>NOW</Tag> : <Tag size="xs">{step.years}</Tag>}
+                <Tag size="xs" accent={step.current}>{step.years}</Tag>
               </li>
             ))}
           </ol>
@@ -100,8 +101,8 @@ export default function About() {
             <a data-reveal className="contact-strip__email" href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</a>
           </div>
           <div className="tags">
-            <a className="btn" href="#contact">LINKEDIN</a>
-            <a className="btn btn--light" href="#contact">VIEW CV</a>
+            <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+            <a className="btn btn--light" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
           </div>
         </div>
         <FooterLine>

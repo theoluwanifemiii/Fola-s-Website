@@ -2,11 +2,13 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import WorkCard from '../components/WorkCard.jsx';
-import FooterLine, { COPYRIGHT, EMAIL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, EMAIL, LINKEDIN_URL, CV_URL } from '../components/FooterLine.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { ArrowDown } from '../components/Icons.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import Ticker from '../components/Ticker.jsx';
+import { Link } from 'react-router-dom';
+import { ARTWORK } from '../data/writing.js';
 import { useDraggable, SplitWords } from '../components/Motion.jsx';
 
 const ROLES = ['PRODUCT MANAGER', 'PRODUCT MARKETER', 'OPERATIONS', 'WRITER', '11+ YEARS', 'LAGOS, NIGERIA'];
@@ -146,6 +148,32 @@ function SelectedWork() {
   );
 }
 
+function WritingTeaser() {
+  return (
+    <section id="writing" className="section section--rule">
+      <div className="section-head">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <Marker>the words</Marker>
+          <h2 className="display" style={{ fontSize: 'clamp(48px, 7vw, 108px)' }} data-reveal>COPYWRITING</h2>
+        </div>
+        <p className="section-head__note" data-reveal style={{ '--d': 150 }}>
+          campaigns, explainers, newsletters and launch emails for insurance, fintech and art-tech. nine samples, with the original posts to match.
+        </p>
+      </div>
+      <div className="grid-cards teaser-grid" style={{ '--min': '200px', '--gap': '12px', '--step': '100ms' }} data-reveal="stagger">
+        {ARTWORK.map((a) => (
+          <Link key={a.img} to="/writing" className="teaser-tile" aria-label={a.title}>
+            <img src={`/img/writing/${a.img}.jpg`} alt="" width="1000" height="1000" loading="lazy" />
+          </Link>
+        ))}
+      </div>
+      <div className="tags" style={{ marginTop: 28 }}>
+        <Link className="btn btn--solid" to="/writing">SEE THE COPYWRITING PORTFOLIO <span className="arrow">&nbsp;→</span></Link>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <footer id="contact" className="dark contact">
@@ -160,8 +188,8 @@ function Contact() {
           <a className="contact__email" href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</a>
           <div className="tags">
             <a className="btn btn--light" href={`mailto:${EMAIL}`}>SEND AN EMAIL</a>
-            <a className="btn" href="#contact">LINKEDIN</a>
-            <a className="btn" href="#contact">VIEW CV</a>
+            <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+            <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
           </div>
         </div>
       </div>
@@ -182,6 +210,7 @@ export default function Home() {
       <Ticker items={['PRODUCT MANAGER', 'building things', 'PRODUCT MARKETER', 'taking them to market', 'OPERATIONS', 'keeping them running', 'WRITER', 'telling the story', 'POET', '14 collections']} />
       <main>
         <SelectedWork />
+        <WritingTeaser />
       </main>
       <Contact />
     </>

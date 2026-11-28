@@ -12,7 +12,7 @@ export const CASE_STUDIES = {
       { src: '/img/vascan-sculpture.jpg', alt: 'Looking up at a metal giraffe sculpture at an art fair', position: '50% 20%' },
     ],
     meta: [
-      ['ROLE', 'co-founder, product & growth leadership'],
+      ['ROLE', 'co-founder, chief marketing officer & product owner'],
       ['INDUSTRY', 'art-tech, saas, marketplace'],
       ['FOCUS', 'product ownership, product strategy, customer research, growth'],
     ],
@@ -197,7 +197,6 @@ export const CASE_STUDIES = {
   },
 };
 
-// Name + one-liner for the "next case study" link at the foot of each page.
 export const CASE_TEASERS = {
   medicare: { name: 'MEDICARE', line: 'taking a pharmaceutical marketplace to market' },
   vascan: { name: 'VASCAN', line: 'four products, one art-tech ecosystem' },
