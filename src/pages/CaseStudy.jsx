@@ -3,23 +3,49 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
-import FooterLine, { COPYRIGHT, EMAIL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, CV_URL } from '../components/FooterLine.jsx';
+import ContactDetails from '../components/ContactDetails.jsx';
 import { ArrowRight } from '../components/Icons.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import { CountUp, SplitWords } from '../components/Motion.jsx';
 import { CASE_STUDIES, CASE_TEASERS } from '../data/caseStudies.js';
 
+/** The last section of a case study's main content, on a light band. */
 export function NextCase({ slug }) {
   const next = CASE_TEASERS[slug];
   return (
-    <Link className="next-case" to={`/work/${slug}`}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <p className="eyebrow">NEXT CASE STUDY</p>
-        <p className="next-case__name" data-reveal>{next.name}</p>
-        <p className="body-sm">{next.line}</p>
+    <section className="contact-strip">
+      <Link className="next-case" to={`/work/${slug}`}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <p className="eyebrow">NEXT CASE STUDY</p>
+          <p className="next-case__name" data-reveal>{next.name}</p>
+          <p className="body-sm">{next.line}</p>
+        </div>
+        <ArrowRight />
+      </Link>
+    </section>
+  );
+}
+
+/** The dark contact block that LET'S TALK scrolls to. */
+export function CaseFooter() {
+  return (
+    <footer id="contact" className="dark contact-strip">
+      <div className="contact-strip__row">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Marker tone="dark">say hello</Marker>
+          <div data-reveal>
+            <ContactDetails>
+              <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
+            </ContactDetails>
+          </div>
+        </div>
       </div>
-      <ArrowRight />
-    </Link>
+      <FooterLine>
+        <p>{COPYRIGHT}</p>
+        <p>LAGOS, NIGERIA</p>
+      </FooterLine>
+    </footer>
   );
 }
 
@@ -143,16 +169,11 @@ function CaseStudy({ slug }) {
           <Marker tone="dark">lesson learnt</Marker>
           <SplitWords as="blockquote" className="statement" text={study.lesson} />
         </section>
+
+        <NextCase slug={study.next} />
       </main>
 
-      <footer id="contact" className="contact-strip">
-        <NextCase slug={study.next} />
-        <FooterLine>
-          <p>{COPYRIGHT}</p>
-          <a href={`mailto:${EMAIL}`} style={{ textDecoration: 'none' }}>{EMAIL.toUpperCase()}</a>
-          <p>LAGOS, NIGERIA</p>
-        </FooterLine>
-      </footer>
+      <CaseFooter />
     </>
   );
 }

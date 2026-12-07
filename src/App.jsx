@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import ScrollManager from './components/ScrollManager.jsx';
 import { MotionManager } from './components/Motion.jsx';
 import { Curtain, Preloader, usePageTransition } from './components/PageTransition.jsx';
@@ -24,7 +24,7 @@ export default function App() {
           <Route path="/corner" element={<Corner />} />
           <Route path="/work/medicare" element={<MedicareCaseStudy />} />
           <Route path="/work/:slug" element={<CaseStudy />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
       <Curtain stage={stage} label={label} />

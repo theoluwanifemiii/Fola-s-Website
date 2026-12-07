@@ -116,13 +116,19 @@ export default function Corner() {
         <section id="archive" className="section section--flush-top">
           <h2 className="display" style={{ marginBottom: 32 }} data-reveal>THE ARCHIVE</h2>
           <div style={{ border: '1px solid var(--ink)' }} data-reveal="stagger" >
-            {ARCHIVE.map((row) => (
-              <a key={row.name} className="archive__row" href={row.href} {...(row.href.startsWith('#') ? {} : external)}>
-                <span className="archive__name">{row.name}</span>
-                <span className="archive__desc">{row.text}</span>
-                <span className="tag">{row.cta.replace(' →', '')} <span className="arrow">→</span></span>
-              </a>
-            ))}
+            {ARCHIVE.map((row) => {
+              const content = (
+                <>
+                  <span className="archive__name">{row.name}</span>
+                  <span className="archive__desc">{row.text}</span>
+                  <span className="tag">{row.cta.replace(' →', '')} <span className="arrow">→</span></span>
+                </>
+              );
+              // In-page links go through the router so ScrollManager gives them their own history entry.
+              return row.href.startsWith('#')
+                ? <Link key={row.name} className="archive__row" to={row.href}>{content}</Link>
+                : <a key={row.name} className="archive__row" href={row.href} {...external}>{content}</a>;
+            })}
           </div>
 
           <h3 className="h-block recent__head" data-reveal>LATELY ON MEDIUM</h3>

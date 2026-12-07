@@ -110,12 +110,18 @@ export function SplitWords({ text, as: Tag = 'p', className }) {
     </Tag>
   );
 }
+
+// Matches the media query in motion.css that enables dragging.
+const DRAG_QUERY = '(hover: hover) and (pointer: fine)';
+
+/** Lets a mouse or trackpad drag the element. Does nothing on touch screens. */
 export function useDraggable() {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || !window.matchMedia(DRAG_QUERY).matches) return undefined;
+    el.title = 'Drag me';
     let startX = 0, startY = 0, baseX = 0, baseY = 0, x = 0, y = 0, dragging = false;
 
     const down = (e) => {
@@ -148,6 +154,7 @@ export function useDraggable() {
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerup', up);
       el.removeEventListener('pointercancel', up);
+      el.removeAttribute('title');
     };
   }, []);
 

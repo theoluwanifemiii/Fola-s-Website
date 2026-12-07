@@ -1,8 +1,8 @@
 const SIZE = { md: '', sm: ' tag--sm', xs: ' tag--xs' };
 
-export function Tag({ children, size = 'md', solid, accent, href }) {
+export function Tag({ children, size = 'md', solid, accent }) {
   const cls = 'tag' + SIZE[size] + (solid ? ' tag--solid' : '') + (accent ? ' tag--accent' : '');
-  return href ? <a className={cls} href={href}>{children}</a> : <span className={cls}>{children}</span>;
+  return <span className={cls}>{children}</span>;
 }
 
 

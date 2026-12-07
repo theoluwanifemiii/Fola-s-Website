@@ -5,7 +5,7 @@ import App from './App.jsx';
 import './styles.css';
 import './motion.css';
 
-// The app restores scroll itself once a page transition has swapped pages.
+// ScrollManager restores scroll itself once a page transition has swapped pages.
 if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
 
 ReactDOM.createRoot(document.getElementById('root')).render(

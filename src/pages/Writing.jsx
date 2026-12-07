@@ -16,7 +16,15 @@ function Sample({ item, num }) {
   return (
     <article className="sample">
       {item.img && (
-        <img className="sample__img" src={src(item.img)} alt={item.alt} width="1000" height="1000" loading="lazy" />
+        <img
+          className="sample__img"
+          src={src(item.img)}
+          alt={item.alt}
+          width="1000"
+          height={item.wide ? item.height : 1000}
+          style={item.wide ? { aspectRatio: '16 / 9' } : undefined}
+          loading="lazy"
+        />
       )}
       <div className="sample__body">
         <p className="eyebrow">{String(num).padStart(2, '0')} / {item.kind}</p>

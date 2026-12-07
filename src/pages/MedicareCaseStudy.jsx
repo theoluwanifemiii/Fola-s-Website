@@ -3,8 +3,7 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
-import FooterLine, { COPYRIGHT, EMAIL } from '../components/FooterLine.jsx';
-import { NextCase } from './CaseStudy.jsx';
+import { CaseFooter, NextCase } from './CaseStudy.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import { CountUp, SplitWords } from '../components/Motion.jsx';
 
@@ -100,16 +99,11 @@ export default function MedicareCaseStudy() {
           <Marker tone="dark">lesson learnt</Marker>
           <SplitWords as="blockquote" className="statement" text="GO TO MARKET GETS STRONGER WHEN IT STARTS WITH WHAT CUSTOMERS ACTUALLY DO, NOT WHAT A BUSINESS ASSUMES THEY'LL DO." />
         </section>
+
+        <NextCase slug="vascan" />
       </main>
 
-      <footer id="contact" className="contact-strip">
-        <NextCase slug="vascan" />
-        <FooterLine>
-          <p>{COPYRIGHT}</p>
-          <a href={`mailto:${EMAIL}`} style={{ textDecoration: 'none' }}>{EMAIL.toUpperCase()}</a>
-          <p>LAGOS, NIGERIA</p>
-        </FooterLine>
-      </footer>
+      <CaseFooter />
     </>
   );
 }

@@ -27,23 +27,27 @@ function Hero() {
           <p className="hero__me">ME</p>
           <div className="tags" data-reveal="stagger" style={{ '--d': 350 }}>
             {ROLES.map((r) => <Tag key={r}>{r}</Tag>)}
-            <Tag href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</Tag>
+            <Link className="tag tag--accent" to="#contact">OPEN TO ROLES</Link>
           </div>
           <p className="hero__bio" data-reveal style={{ '--d': 650 }}>
             i started out in audit and investment research, spent years writing for tech, insurance and finance, then
             moved deeper into building products. i co-founded vascan and pramie, ran operations at halvest, and today i
             lead product marketing at medicare supply chain. somewhere in between, i published 14 poetry collections.
           </p>
+          <div className="tags" data-reveal style={{ '--d': 650 }}>
+            <a className="btn btn--solid" href={`mailto:${EMAIL}`}>EMAIL ME</a>
+            <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
+          </div>
         </div>
 
         <div className="hero__portrait">
           <img src="/img/hero-portrait.png" width="1003" height="884" alt="Fọlábòmí in his fila cap and printed agbada, smiling" />
-          <div className="name-tag" ref={tagRef} title="Drag me">
-            <p className="name-tag__hello">HELLO!</p>
-            <p className="name-tag__sub">my name is</p>
-            <p className="name-tag__name">FỌLÁBÒMÍ</p>
-          </div>
-          <p className="name-tag__hint" aria-hidden="true">← drag me</p>
+          <h1 className="name-tag" ref={tagRef}>
+            <span className="name-tag__hello">HELLO!</span>{' '}
+            <span className="name-tag__sub">my name is</span>{' '}
+            <span className="name-tag__name">FỌLÁBÒMÍ</span>
+          </h1>
+          <p className="name-tag__hint" aria-hidden="true">drag me ↓</p>
         </div>
 
         <div className="hero__col hero__col--right" data-reveal="stagger" style={{ '--d': 500, '--step': '120ms' }}>
@@ -65,9 +69,9 @@ function Hero() {
         </div>
       </section>
 
-      <a className="link-plain hero__scroll" href="#work" data-reveal style={{ '--d': 1200 }}>
+      <Link className="link-plain hero__scroll" to="#work" data-reveal style={{ '--d': 1200 }}>
         SCROLL FOR THE WORK <ArrowDown />
-      </a>
+      </Link>
     </div>
   );
 }
@@ -141,6 +145,27 @@ function SelectedWork() {
           media={
             <div className="work-card__media">
               <p className="work-card__quote">art is more than the work on the wall</p>
+            </div>
+          }
+        />
+
+        <WorkCard
+          to="/work/pramie-pub"
+          tags={['CO-FOUNDER', 'EDITORIAL STRATEGY', 'CONTENT OPERATIONS']}
+          title="THE PRAMIE PUB"
+          text="an editorial platform for technology enthusiasts. 1,000+ monthly views and 17+ monthly reading hours."
+          media={
+            <div className="work-card__media">
+              <Ghost>PRAMIE</Ghost>
+              <div className="flow">
+                {['EDITORIAL PROCESS', 'CONTRIBUTORS'].map((step) => (
+                  <span key={step} style={{ display: 'contents' }}>
+                    <span className="tile">{step}</span>
+                    <span className="flow__arrow" aria-hidden="true">→</span>
+                  </span>
+                ))}
+                <span className="tile tile--solid">AUDIENCE</span>
+              </div>
             </div>
           }
         />

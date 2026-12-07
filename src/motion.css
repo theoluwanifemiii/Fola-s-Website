@@ -74,19 +74,26 @@ a.tag:hover,
 .timeline > li:not(.timeline__current):hover { background: var(--stone); }
 
 
-.name-tag { cursor: grab; touch-action: none; user-select: none; transition: scale 0.2s var(--ease-out), box-shadow 0.2s ease; }
-.name-tag:hover { scale: 1.04; }
+.name-tag { user-select: none; transition: scale 0.2s var(--ease-out), box-shadow 0.2s ease; }
 .name-tag.is-dragging { cursor: grabbing; scale: 1.08; box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.55); }
 .name-tag__hint {
   position: absolute;
-  left: calc(2% + 236px);
-  bottom: calc(6% + 70px);
+  /* Above the tag's top-left corner, on the white beside the photo. */
+  left: 2%;
+  bottom: calc(6% + 168px);
   font-family: var(--font-marker);
   font-size: 18px;
   line-height: 1;
   transform: rotate(-8deg);
   pointer-events: none;
   white-space: nowrap;
+  display: none;
+}
+/* Drag only with a mouse or trackpad. On touch screens the tag is a static sticker so swipes scroll. */
+@media (hover: hover) and (pointer: fine) {
+  .name-tag { cursor: grab; touch-action: none; }
+  .name-tag:hover { scale: 1.04; }
+  .name-tag__hint { display: block; }
 }
 @media (max-width: 600px) { .name-tag__hint { display: none; } }
 
@@ -232,12 +239,13 @@ a.tag:hover,
   letter-spacing: -0.06em;
   overflow-wrap: anywhere;
 }
-.curtain[data-stage="cover"] .curtain__panel--accent { animation: curtain-in 0.5s var(--ease-in-out) both; }
-.curtain[data-stage="cover"] .curtain__panel--ink { animation: curtain-in 0.5s var(--ease-in-out) 0.06s both; }
+.curtain[data-stage="cover"] .curtain__panel--accent { animation: curtain-in 0.3s var(--ease-in-out) both; }
+.curtain[data-stage="cover"] .curtain__panel--ink { animation: curtain-in 0.3s var(--ease-in-out) 0.04s both; }
 .curtain[data-stage="cover"] .curtain__label,
-.curtain[data-stage="cover"] .curtain__marker { animation: curtain-text 0.45s var(--ease-out) 0.25s both; }
-.curtain[data-stage="reveal"] .curtain__panel--ink { translate: 0 0; animation: curtain-out 0.6s var(--ease-in-out) both; }
-.curtain[data-stage="reveal"] .curtain__panel--accent { translate: 0 0; animation: curtain-out 0.6s var(--ease-in-out) 0.08s both; }
+.curtain[data-stage="cover"] .curtain__marker { animation: curtain-text 0.22s var(--ease-out) 0.1s both; }
+/* Cover ends by 340ms of COVER_MS (400). Reveal holds the label 60ms, then ends by 480ms of REVEAL_MS (500). */
+.curtain[data-stage="reveal"] .curtain__panel--ink { translate: 0 0; animation: curtain-out 0.36s var(--ease-in-out) 0.06s both; }
+.curtain[data-stage="reveal"] .curtain__panel--accent { translate: 0 0; animation: curtain-out 0.36s var(--ease-in-out) 0.12s both; }
 
 @keyframes curtain-in { from { translate: 0 100%; } to { translate: 0 0; } }
 @keyframes curtain-out { from { translate: 0 0; } to { translate: 0 -100%; } }

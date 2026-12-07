@@ -234,6 +234,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   gap: 14px;
 }
 .card--roomy { padding: clamp(24px, 3vw, 40px); gap: 16px; }
+.card--roomy .body { max-width: 58ch; }
 .card__num { font-weight: 800; font-size: 14px; }
 
 .photo {
@@ -268,7 +269,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .dark .footer-line { border-top-color: var(--rule-on-dark); color: var(--muted-on-dark); }
 
 
-.hero { min-height: 900px; display: flex; flex-direction: column; }
+.hero { min-height: min(900px, 100svh); display: flex; flex-direction: column; }
 .hero .ghost { --ghost-size: clamp(64px, 15.5vw, 240px); }
 
 .hero__body {
@@ -325,6 +326,9 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   align-items: center;
   gap: 2px;
   box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
+  /* It is the page's <h1>: undo the heading defaults so it looks like the sticker. */
+  font-size: 1rem;
+  font-weight: 400;
 }
 .name-tag__hello { font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -0.02em; }
 .name-tag__sub { font-size: 15px; margin-bottom: 6px; }
@@ -343,6 +347,15 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
 .facts { display: flex; flex-direction: column; gap: 8px; }
 .facts p { font-size: 14px; line-height: 1.4; }
+
+/* Measured: at 1169px and below (no scrollbar) the right column no longer fits beside the portrait.
+   1200px leaves room for a classic 15px scrollbar. The column then takes its own full row
+   and sets its three blocks side by side. */
+@media (max-width: 1200px) {
+  .hero__col { max-width: none; }
+  .hero__col--right { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; }
+  .hero__col--right .facts { flex: 1 1 240px; }
+}
 
 .hero__scroll { position: relative; align-self: center; margin-bottom: 24px; font-weight: 600; }
 
@@ -536,6 +549,8 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .timeline__desc { flex: 1 1 320px; font-size: 14px; line-height: 1.5; }
 .timeline__current { background: var(--ink); color: var(--paper); }
 .timeline__current .tag { border-color: var(--accent); }
+/* One width for every date tag so the columns line up. 12em fits MAR 2024 – DEC 2025 (131px at 11px). */
+.timeline > li > .tag { flex: none; min-width: 12em; justify-content: center; }
 
 .side-by-side {
   display: flex;
@@ -746,6 +761,8 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .archive__desc { flex: 1 1 340px; font-size: 14px; line-height: 1.55; max-width: 46ch; }
 .archive__row .tag { min-height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+/* 11.75em fits READ ON MEDIUM → (139px at 12px). */
+.archive__row > .tag { flex: none; min-width: 11.75em; justify-content: center; }
 
 .recent__head { margin: clamp(48px, 5vw, 72px) 0 20px; }
 .recent > li { padding: 0; }
@@ -761,12 +778,15 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .recent a:hover { background: var(--stone); color: var(--ink); }
 .recent__title { flex: 1 1 280px; font-weight: 700; font-size: clamp(16px, 1.4vw, 19px); }
 .recent__date { font-size: 12px; font-weight: 600; white-space: nowrap; }
+/* 7.75em fits NONFICTION (83px at 11px). */
+.recent a > .tag { flex: none; min-width: 7.75em; justify-content: center; }
 
 .confession { padding: var(--space-section) var(--gutter) 32px; }
 .confession .marker { display: inline-block; font-size: 30px; margin-bottom: 20px; }
 .confession .footer-line { margin-top: 64px; }
 
 @media (max-width: 600px) {
+  .logo, .nav__link { min-height: 44px; }
   .name-tag { width: 170px; left: 0; bottom: 2%; }
   .name-tag__hello { font-size: 28px; }
   .name-tag__sub { font-size: 12px; }
@@ -774,6 +794,12 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 
 .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* A lone last card spans the row, its media one column wide and its text beside it. */
+@media (min-width: 901px) {
+  .work-grid > .work-card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .work-grid > .work-card:last-child:nth-child(odd) .work-card__media { flex: 0 0 calc(50% - var(--gap, 12px) / 2); }
+  .work-grid > .work-card:last-child:nth-child(odd) .work-card__body { flex: 1 1 0; min-width: 0; justify-content: center; border-top: 0; border-left: 1px solid var(--ink); }
+}
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: 1fr; }
 }

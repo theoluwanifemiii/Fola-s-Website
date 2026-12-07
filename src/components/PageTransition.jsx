@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { CASE_TEASERS } from '../data/caseStudies.js';
 
 export const reducedMotion = () =>
@@ -31,8 +31,9 @@ export function useHold(key, active, releaseDelay = 0) {
 
 
 
-const COVER_MS = 600; 
-const REVEAL_MS = 760; 
+// Keep in step with the .curtain animations in motion.css.
+const COVER_MS = 400;
+const REVEAL_MS = 500;
 
 function labelFor({ pathname, hash }) {
   if (pathname === '/') return hash === '#work' ? 'WORK' : 'HOME';
@@ -46,6 +47,7 @@ function labelFor({ pathname, hash }) {
 
 export function usePageTransition() {
   const location = useLocation();
+  const navType = useNavigationType();
   const [shown, setShown] = useState(location);
   const [stage, setStage] = useState('idle'); // 'idle' | 'cover' | 'reveal'
   const [label, setLabel] = useState('');
@@ -57,7 +59,8 @@ export function usePageTransition() {
 
   useEffect(() => {
     if (location.key === shownRef.current.key) return;
-    if (location.pathname === shownRef.current.pathname || reducedMotion()) {
+    // Only a link click (PUSH) gets the curtain. Back, Forward and redirects swap at once.
+    if (location.pathname === shownRef.current.pathname || navType !== 'PUSH' || reducedMotion()) {
       setShown(location);
       return;
     }
@@ -97,6 +100,23 @@ export function Curtain({ stage, label }) {
   );
 }
 
+// The preloader plays once per browser session.
+const SEEN_KEY = 'preloader-seen';
+function preloaderSeen() {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1';
+  } catch {
+    return false; // Storage blocked: treat the visit as a new session and show the preloader.
+  }
+}
+function markPreloaderSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1');
+  } catch {
+    // Storage blocked: the next load shows the preloader again, which is the safe fallback.
+  }
+}
+
 const MIN_MS = 1100; // long enough to read, short enough not to annoy
 const MAX_MS = 2500; 
 const LEAVE_MS = 900;
@@ -120,7 +140,7 @@ function waitForAssets() {
 }
 
 export function Preloader() {
-  const [phase, setPhase] = useState(() => (reducedMotion() ? 'done' : 'loading'));
+  const [phase, setPhase] = useState(() => (reducedMotion() || preloaderSeen() ? 'done' : 'loading'));
   const [count, setCount] = useState(0);
 
   useHold('preloader', phase === 'loading', 250);
@@ -150,6 +170,10 @@ export function Preloader() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase === 'done') markPreloaderSeen();
   }, [phase]);
 
   useEffect(() => {
