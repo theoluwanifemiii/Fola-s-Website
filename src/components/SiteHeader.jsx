@@ -11,7 +11,7 @@ export default function SiteHeader({ current, talkHref = '#contact' }) {
       <nav className="nav" aria-label="Main">
         <Link className="nav__link" to="/#work" {...aria('work')}>WORK</Link>
         <Link className="nav__link" to="/about" {...aria('about')}>ABOUT</Link>
-        <Link className="nav__link" to="/writing" {...aria('writing')}>WRITING</Link>
+        <Link className="nav__link" to="/writing" {...aria('writing')}>COPYWRITING</Link>
         <Link className="nav__link" to="/corner" {...aria('corner')}>FỌLÁ'S CORNER</Link>
         <Link className="nav__link nav__link--cta" to={talkHref}>LET'S TALK</Link>
       </nav>

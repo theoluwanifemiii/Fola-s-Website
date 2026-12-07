@@ -2,23 +2,22 @@ import { Link } from 'react-router-dom';
 import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
-import FooterLine, { COPYRIGHT } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, MEDIUM_URL } from '../components/FooterLine.jsx';
 import { TagList } from '../components/Tags.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import { CountUp, SplitWords } from '../components/Motion.jsx';
 
-export const MEDIUM_URL = 'https://medium.com/@folabomiamoo';
 const CORNER_PUB_URL = 'https://medium.com/folas-corner';
 const SHOP_URL = 'https://buymeacoffee.com/folabomiamoo/extras';
 
 const BOOKS = [
-  { title: 'THE TWO SIDES OF LOVE', meta: '2019 · love, told by both lovers', look: 'accent', href: 'https://www.amazon.com/dp/B082MPJJKJ' },
-  { title: 'LOVE STORIES IN A PANDEMIC', meta: '2020 · love poems', look: '', href: 'https://www.kobo.com/us/en/ebook/love-stories-in-a-pandemic' },
-  { title: 'ALONE, IN THE DARK', meta: 'poems centred on depression', look: 'ink', href: 'https://www.amazon.com/dp/B08C22Z3XW' },
-  { title: 'A COLD EMBRACE', meta: 'six poems, with chinelo · free', look: 'stone', href: SHOP_URL },
-  { title: 'COLOURS OF THE HEART', meta: '2021 · love, colour, illustrated', look: '', href: 'https://www.amazon.com/dp/B08W416H8X' },
-  { title: 'THE VALENTINE NOTES IV', meta: 'the 13th collection', no: 13, look: 'ink', href: SHOP_URL },
-  { title: 'THE VALENTINE NOTES V', meta: 'the 14th collection', no: 14, look: 'accent', href: SHOP_URL },
+  { title: 'THE TWO SIDES OF LOVE', meta: '2019 · love, told by both lovers', cover: 'two-sides-of-love', href: 'https://www.amazon.com/dp/B082MPJJKJ' },
+  { title: 'LOVE STORIES IN A PANDEMIC', meta: '2020 · love poems', cover: 'love-stories-in-a-pandemic', href: 'https://www.kobo.com/us/en/ebook/love-stories-in-a-pandemic' },
+  { title: 'ALONE, IN THE DARK', meta: 'poems centred on depression', cover: 'alone-in-the-dark', href: 'https://www.amazon.com/dp/B08C22Z3XW' },
+  { title: 'A COLD EMBRACE', meta: 'six poems, with chinelo · free', cover: 'a-cold-embrace', href: SHOP_URL },
+  { title: 'COLOURS OF THE HEART', meta: '2021 · love, colour, illustrated', cover: 'colours-of-the-heart', href: 'https://www.amazon.com/dp/B08W416H8X' },
+  { title: 'THE VALENTINE NOTES IV', meta: 'the 13th collection', cover: 'valentine-notes-iv', href: SHOP_URL },
+  { title: 'THE VALENTINE NOTES V', meta: 'the 14th collection', cover: 'valentine-notes-v', href: SHOP_URL },
 ];
 const MORE_IN_SHOP = 14 - BOOKS.length;
 
@@ -43,10 +42,8 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 function Book({ book }) {
   return (
     <a className="book" href={book.href} {...external}>
-      <div className={'book__cover' + (book.look ? ` book__cover--${book.look}` : '')}>
-        <span className="book__no">{book.no ? `NO. ${book.no}` : 'EBOOK'}</span>
-        <p className="book__title">{book.title}</p>
-        <p className="book__author">FỌLÁBÒMÍ ÀMỌ̀Ó</p>
+      <div className="book__cover book__cover--img">
+        <img src={`/img/books/${book.cover}.jpg`} alt="" width="600" height="900" loading="lazy" />
       </div>
       <div className="book__caption">
         <p>{book.title}</p>
@@ -112,7 +109,6 @@ export default function Corner() {
           </div>
 
           <div className="shelf-foot">
-            <p>covers are stand-ins until the real artwork arrives.</p>
             <a className="btn btn--solid" href={SHOP_URL} {...external}>BROWSE &amp; BUY THE COLLECTIONS →</a>
           </div>
         </section>

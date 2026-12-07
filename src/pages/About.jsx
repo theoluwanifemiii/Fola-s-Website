@@ -2,7 +2,8 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
-import FooterLine, { COPYRIGHT, EMAIL, LINKEDIN_URL, CV_URL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, CV_URL } from '../components/FooterLine.jsx';
+import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { Link } from 'react-router-dom';
 import usePageTitle from '../components/usePageTitle.js';
@@ -98,11 +99,11 @@ export default function About() {
         <div className="contact-strip__row">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <Marker tone="dark">say hello</Marker>
-            <a data-reveal className="contact-strip__email" href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</a>
-          </div>
-          <div className="tags">
-            <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LINKEDIN</a>
-            <a className="btn btn--light" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
+            <div data-reveal>
+              <ContactDetails>
+                <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
+              </ContactDetails>
+            </div>
           </div>
         </div>
         <FooterLine>

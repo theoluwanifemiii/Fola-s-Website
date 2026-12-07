@@ -2,7 +2,8 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
-import FooterLine, { COPYRIGHT, EMAIL, CLIPPINGS_URL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, CLIPPINGS_URL } from '../components/FooterLine.jsx';
+import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag } from '../components/Tags.jsx';
 import usePageTitle from '../components/usePageTitle.js';
 import { SplitWords } from '../components/Motion.jsx';
@@ -35,7 +36,7 @@ export default function Writing() {
   return (
     <>
       <div className="intro">
-        <Ghost>WRITING</Ghost>
+        <Ghost size="clamp(56px, 15vw, 300px)">COPYWRITING</Ghost>
         <SiteHeader current="writing" />
         <section className="page-intro">
           <div className="page-intro__main">
@@ -116,10 +117,11 @@ export default function Writing() {
         <div className="contact-strip__row">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
             <Marker tone="dark">need words?</Marker>
-            <a data-reveal className="contact-strip__email" href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</a>
-          </div>
-          <div className="tags">
-            <a className="btn btn--light" href={CLIPPINGS_URL} {...external}>CLIPPINGS.ME</a>
+            <div data-reveal>
+              <ContactDetails>
+                <a className="btn" href={CLIPPINGS_URL} {...external}>CLIPPINGS.ME</a>
+              </ContactDetails>
+            </div>
           </div>
         </div>
         <FooterLine>

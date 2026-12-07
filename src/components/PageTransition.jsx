@@ -37,7 +37,7 @@ const REVEAL_MS = 760;
 function labelFor({ pathname, hash }) {
   if (pathname === '/') return hash === '#work' ? 'WORK' : 'HOME';
   if (pathname === '/about') return 'ABOUT';
-  if (pathname === '/writing') return 'WRITING';
+  if (pathname === '/writing') return 'COPYWRITING';
   if (pathname === '/corner') return "FỌLÁ'S CORNER";
   const slug = pathname.match(/^\/work\/([^/]+)/)?.[1];
   return CASE_TEASERS[slug]?.name ?? '';

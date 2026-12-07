@@ -2,7 +2,8 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import WorkCard from '../components/WorkCard.jsx';
-import FooterLine, { COPYRIGHT, EMAIL, LINKEDIN_URL, CV_URL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, EMAIL, CV_URL } from '../components/FooterLine.jsx';
+import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { ArrowDown } from '../components/Icons.jsx';
 import usePageTitle from '../components/usePageTitle.js';
@@ -185,12 +186,9 @@ function Contact() {
           <p className="contact__lede" data-reveal style={{ '--d': 300 }}>building something interesting? tell me what you're building. i'd love to hear about it.</p>
         </div>
         <div className="contact__links" data-reveal style={{ '--d': 400 }}>
-          <a className="contact__email" href={`mailto:${EMAIL}`}>{EMAIL.toUpperCase()}</a>
-          <div className="tags">
-            <a className="btn btn--light" href={`mailto:${EMAIL}`}>SEND AN EMAIL</a>
-            <a className="btn" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <ContactDetails>
             <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
-          </div>
+          </ContactDetails>
         </div>
       </div>
       <FooterLine>
