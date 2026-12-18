@@ -4,8 +4,7 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import FooterLine, { COPYRIGHT, MEDIUM_URL } from '../components/FooterLine.jsx';
 import { TagList } from '../components/Tags.jsx';
-import usePageTitle from '../components/usePageTitle.js';
-import { CountUp, SplitWords } from '../components/Motion.jsx';
+import { SplitWords } from '../components/Motion.jsx';
 
 const CORNER_PUB_URL = 'https://medium.com/folas-corner';
 const SHOP_URL = 'https://buymeacoffee.com/folabomiamoo/extras';
@@ -70,7 +69,6 @@ function MoreBooks() {
 }
 
 export default function Corner() {
-  usePageTitle("Fọlá's Corner · Fọlábòmí");
   return (
     <>
       <div className="intro">
@@ -79,7 +77,9 @@ export default function Corner() {
         <section className="page-intro corner-intro">
           <div className="page-intro__main">
             <Marker>the less corporate side</Marker>
-            <h1 className="corner-title" data-reveal style={{ '--d': 200 }}>FỌLÁ'S<br />CORNER</h1>
+            <h1 className="corner-title" data-reveal style={{ '--d': 200 }}>
+              FỌLÁ'S<br />{' '}CORNER<span className="sr-only">: </span><span className="corner-title__sub">POETRY, FICTION &amp; NONFICTION</span>
+            </h1>
             <p className="corner-lede" data-reveal style={{ '--d': 450 }}>because there's more to me than product roadmaps, business strategies and spreadsheets.</p>
           </div>
           <div className="corner-aside" data-reveal style={{ '--d': 600 }}>
@@ -97,7 +97,7 @@ export default function Corner() {
         <section id="shelf" className="section section--rule">
           <div className="section-head">
             <div className="shelf-head">
-              <p className="big-number accent" style={{ lineHeight: 0.8 }}><CountUp to={14} duration={1000} /></p>
+              <p className="big-number accent" style={{ lineHeight: 0.8 }}>14</p>
               <h2 data-reveal style={{ '--d': 200 }}>POETRY COLLECTIONS. ONE SHELF.</h2>
             </div>
             <p className="shelf-note" data-reveal="write">apparently one wasn't enough</p>

@@ -140,7 +140,9 @@ function waitForAssets() {
 }
 
 export function Preloader() {
-  const [phase, setPhase] = useState(() => (reducedMotion() || preloaderSeen() ? 'done' : 'loading'));
+  // Starts as 'done' so the prerendered HTML, and the first client render that hydrates it,
+  // carry no preloader. The layout effect switches it on before the first paint.
+  const [phase, setPhase] = useState('done');
   const [count, setCount] = useState(0);
 
   useHold('preloader', phase === 'loading', 250);
@@ -148,6 +150,9 @@ export function Preloader() {
   // Hand over from the static cover in index.html.
   useLayoutEffect(() => {
     document.getElementById('boot')?.remove();
+    if (reducedMotion() || preloaderSeen()) return;
+    markPreloaderSeen();
+    setPhase('loading');
   }, []);
 
   useEffect(() => {
@@ -170,10 +175,6 @@ export function Preloader() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase === 'done') markPreloaderSeen();
   }, [phase]);
 
   useEffect(() => {

@@ -5,7 +5,6 @@ import NumberedCards from '../components/NumberedCards.jsx';
 import FooterLine, { COPYRIGHT, CLIPPINGS_URL } from '../components/FooterLine.jsx';
 import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag } from '../components/Tags.jsx';
-import usePageTitle from '../components/usePageTitle.js';
 import { SplitWords } from '../components/Motion.jsx';
 import { ARTWORK, SAMPLES, VIDEO, AREAS } from '../data/writing.js';
 
@@ -14,7 +13,7 @@ const src = (name) => `/img/writing/${name}.jpg`;
 
 function Sample({ item, num }) {
   return (
-    <article className="sample">
+    <article className="sample" id={item.id}>
       {item.img && (
         <img
           className="sample__img"
@@ -39,7 +38,6 @@ function Sample({ item, num }) {
 }
 
 export default function Writing() {
-  usePageTitle('Copywriting portfolio · Fọlábòmí');
   let n = 0;
   return (
     <>
@@ -49,7 +47,8 @@ export default function Writing() {
         <section className="page-intro">
           <div className="page-intro__main">
             <Marker>the professional side</Marker>
-            <SplitWords as="h1" className="page-title" text="WRITING THAT EXPLAINS, PERSUADES AND HELPS PEOPLE DECIDE." />
+            <SplitWords as="h1" className="page-title" text="COPYWRITING & CONTENT PORTFOLIO" />
+            <p className="page-lede" data-reveal style={{ '--d': 400 }}>Writing that explains, persuades and helps people decide.</p>
             <div className="split body" data-reveal="stagger" style={{ '--d': 600, '--step': '150ms' }}>
               <p>i start by understanding the audience. what do they already know? what are they trying to work out? why should they care? from there it's research, structure and clarity.</p>
               <p>good professional writing should be useful. it should say something meaningful without making readers work harder than they need to.</p>
@@ -99,7 +98,7 @@ export default function Writing() {
           <div className="section-head" style={{ marginBottom: 24 }}>
             <h2 className="display" data-reveal style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}>INFLUENCER VIDEO CAMPAIGN</h2>
           </div>
-          <article className="sample sample--wide" data-reveal>
+          <article className="sample sample--wide" id={VIDEO.id} data-reveal>
             <img className="sample__img" src={src(VIDEO.img)} alt={VIDEO.alt} width="960" height="540" loading="lazy" />
             <div className="sample__body">
               <h3 className="sample__title">{VIDEO.title}</h3>

@@ -1,5 +1,6 @@
 import { Navigate, Routes, Route } from 'react-router-dom';
 import ScrollManager from './components/ScrollManager.jsx';
+import RouteMeta from './components/RouteMeta.jsx';
 import { MotionManager } from './components/Motion.jsx';
 import { Curtain, Preloader, usePageTransition } from './components/PageTransition.jsx';
 import Home from './pages/Home.jsx';
@@ -15,6 +16,7 @@ export default function App() {
   return (
     <>
       <ScrollManager location={shown} />
+      <RouteMeta pathname={shown.pathname} />
       <MotionManager pathname={shown.pathname} />
       <div className="site">
         <Routes location={shown}>

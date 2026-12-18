@@ -6,7 +6,6 @@ import FooterLine, { COPYRIGHT, CV_URL } from '../components/FooterLine.jsx';
 import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { Link } from 'react-router-dom';
-import usePageTitle from '../components/usePageTitle.js';
 import { SplitWords } from '../components/Motion.jsx';
 
 const TIMELINE = [
@@ -14,7 +13,7 @@ const TIMELINE = [
   { role: 'AHMED ZAKARI & CO', text: 'audit trainee. reporting, and the importance of getting the details right.', years: 'NOV 2018 – DEC 2019' },
   { role: 'PRAMIE TECHNOLOGIES', text: 'co-founder, operations & product lead, and editor of the pramie pub.', years: 'DEC 2019 – DEC 2023' },
   { role: 'ETAP DIGITAL', text: 'copy & content writer for product and ux. insurance campaigns and customer education.', years: 'JUN – DEC 2022' },
-  { role: 'VASCAN', text: 'co-founder, chief marketing officer & product owner across a four-product art-tech ecosystem.', years: 'NOV 2022 – NOW', current: true },
+  { role: 'VASCAN', text: 'co-founder, now chief operating officer. product, growth and operations across a four-product art-tech ecosystem.', years: 'NOV 2022 – NOW', current: true },
   { role: 'HALVEST', text: 'business & operations manager, working closely with leadership on planning and delivery.', years: 'MAR 2024 – DEC 2025' },
   { role: 'GRUBS AND FOODS AGRO-TECH', text: 'operations manager.', years: 'MAR – DEC 2025' },
   { role: 'MEDICARE SUPPLY CHAIN', text: 'product marketing & app operations manager. a b2b pharma marketplace, 0 to 1.', years: 'JAN 2026 – NOW', current: true },
@@ -30,7 +29,6 @@ const HABITS = [
 const INTERESTS = ['POET', '14 COLLECTIONS', 'READER', 'LITERARY COMMUNITIES', 'SPORTS', 'TECH & BUSINESS', 'CURRENT AFFAIRS', 'COOKING'];
 
 export default function About() {
-  usePageTitle('Fọlábòmí · About');
   return (
     <>
       <div className="intro">
@@ -39,7 +37,8 @@ export default function About() {
         <section className="page-intro">
           <div className="page-intro__main">
             <Marker>the long version</Marker>
-            <SplitWords as="h1" className="page-title" text="CURIOUS ABOUT HOW THINGS WORK. EVEN MORE CURIOUS HOW TO MAKE THEM BETTER." />
+            <SplitWords as="h1" className="page-title page-title--accented" text="ABOUT ABDULWAHAB OLÚFỌLÁBÒMÍ SANUTH" />
+            <p className="page-lede" data-reveal style={{ '--d': 400 }}>Curious about how things work. Even more curious how to make them better.</p>
             <div className="split body" data-reveal="stagger" style={{ '--d': 600, '--step': '150ms' }}>
               <p>my name is abdulwahab olúfọlábòmí sanuth, though i usually go by fọlábòmí. i'm a product, marketing and operations professional, entrepreneur and writer based in lagos.</p>
               <p>my journey hasn't followed one straight line. finance and investment research first, then years of writing and communication, then deeper into technology, product, operations and strategy. that range shapes how i work.</p>

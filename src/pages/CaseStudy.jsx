@@ -4,10 +4,10 @@ import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import NumberedCards from '../components/NumberedCards.jsx';
 import FooterLine, { COPYRIGHT, CV_URL } from '../components/FooterLine.jsx';
+import { Tag } from '../components/Tags.jsx';
 import ContactDetails from '../components/ContactDetails.jsx';
 import { ArrowRight } from '../components/Icons.jsx';
-import usePageTitle from '../components/usePageTitle.js';
-import { CountUp, SplitWords } from '../components/Motion.jsx';
+import { SplitWords } from '../components/Motion.jsx';
 import { CASE_STUDIES, CASE_TEASERS } from '../data/caseStudies.js';
 
 /** The last section of a case study's main content, on a light band. */
@@ -49,6 +49,32 @@ export function CaseFooter() {
   );
 }
 
+/** One documented decision: what was decided, what it rested on, and what changed as a result. */
+export function Decision({ decision }) {
+  const rows = [
+    ['THE DECISION', [decision.made]],
+    ['WHAT IT WAS BASED ON', decision.basis],
+    ['WHAT CHANGED', [decision.changed]],
+    ['MY PART', [decision.part]],
+  ];
+  return (
+    <section className="section" style={{ paddingBottom: 0 }}>
+      <div className="section-head" style={{ marginBottom: 32 }}>
+        <h2 className="display" data-reveal>ONE DECISION, UP CLOSE</h2>
+        <Tag size="sm" accent>IMPLEMENTED</Tag>
+      </div>
+      <dl className="meta-grid decision" data-reveal="stagger">
+        {rows.map(([term, lines]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            {lines.map((line) => <dd key={line}>{line}</dd>)}
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function Outcomes({ outcomes }) {
   const { heading, stats, text } = outcomes;
   return (
@@ -58,10 +84,10 @@ function Outcomes({ outcomes }) {
       </div>
       <div>
         {stats && (
-          <div className="grid-cards stat-grid" style={{ '--min': '300px' }} data-reveal="stagger">
+          <div className="grid-cards stat-grid" style={{ '--min': '300px' }}>
             {stats.map((s) => (
               <div className="card" key={s.label}>
-                <p className="stat__num"><CountUp to={s.value} /><span className="accent">+</span></p>
+                <p className="stat__num">{s.value}<span className="accent">+</span></p>
                 <p className="body-sm">{s.label}</p>
               </div>
             ))}
@@ -81,7 +107,6 @@ export default function CaseStudyRoute() {
 
 function CaseStudy({ slug }) {
   const study = CASE_STUDIES[slug];
-  usePageTitle(study ? `Case study · ${study.pageTitle} · Fọlábòmí` : 'Fọlábòmí');
   if (!study) return <Navigate to="/#work" replace />;
 
   return (
@@ -116,6 +141,13 @@ function CaseStudy({ slug }) {
           </div>
         </section>
 
+        {study.figure && (
+          <figure className="section project-figure">
+            <a href={study.figure.src}><img src={study.figure.src} width="1920" height="1204" alt={study.figure.alt} loading="lazy" /></a>
+            <figcaption className="body-sm">{study.figure.caption}</figcaption>
+          </figure>
+        )}
+
         {study.photos && (
           <section className="photo-pair photo-pair--square grid-cards" style={{ '--min': '420px', '--step': '150ms' }} data-reveal="stagger">
             {study.photos.map((ph) => (
@@ -141,7 +173,9 @@ function CaseStudy({ slug }) {
           </section>
         )}
 
-        <Outcomes outcomes={study.outcomes} />
+        {study.outcomes && <Outcomes outcomes={study.outcomes} />}
+
+        {study.decision && <Decision decision={study.decision} />}
 
         {(study.press || study.links) && (
           <section className="section" style={{ paddingBottom: 0 }}>

@@ -139,17 +139,19 @@ a.tag:hover,
   .contact > .ghost { translate: calc(var(--sy, 0) * -0.06px) 0; }
 
   /* Reveals are one-shot animations with zero-specificity selectors, so once an
-     element has arrived its own hover states (lifts, tilts) work untouched. */
-  :where([data-reveal]:not(.is-in)) { opacity: 0; }
-  :where([data-reveal].is-in) {
+     element has arrived its own hover states (lifts, tilts) work untouched.
+     They apply only under html.reveals, which MotionManager sets once the app runs: the
+     prerendered page stays fully visible without JavaScript or before hydration. */
+  :where(.reveals [data-reveal]:not(.is-in)) { opacity: 0; }
+  :where(.reveals [data-reveal].is-in) {
     animation: reveal-up 0.8s var(--ease-out) backwards;
     animation-delay: calc(var(--d, 0) * 1ms);
   }
 
   /* Stagger: the container stays put, its children arrive in turn */
-  :where([data-reveal="stagger"]) { opacity: 1; animation: none; }
-  :where([data-reveal="stagger"]:not(.is-in)) > * { opacity: 0; }
-  :where([data-reveal="stagger"].is-in) > * {
+  :where(.reveals [data-reveal="stagger"]) { opacity: 1; animation: none; }
+  :where(.reveals [data-reveal="stagger"]:not(.is-in)) > * { opacity: 0; }
+  :where(.reveals [data-reveal="stagger"].is-in) > * {
     animation: reveal-up 0.65s var(--ease-out) backwards;
     animation-delay: calc(var(--d, 0) * 1ms + var(--i, 0) * var(--step, 70ms));
   }
@@ -158,22 +160,22 @@ a.tag:hover,
 
   /* Words in big statements */
   .word { display: inline-block; --rise: 0.45em; --step: 45ms; }
-  :where([data-reveal="stagger"]):has(> .word) { --step: 45ms; }
+  :where(.reveals [data-reveal="stagger"]):has(> .word) { --step: 45ms; }
 
 
-  :where([data-reveal="write"]) {
+  :where(.reveals [data-reveal="write"]) {
     opacity: 1;
     animation: none;
     clip-path: inset(-20% 100% -20% -5%);
     transition: clip-path 1s var(--ease-out) calc(var(--d, 150) * 1ms);
   }
-  :where([data-reveal="write"].is-in) { clip-path: inset(-20% -10% -20% -5%); }
+  :where(.reveals [data-reveal="write"].is-in) { clip-path: inset(-20% -10% -20% -5%); }
 
 
-  :where([data-reveal="photo"]) { opacity: 1; animation: none; overflow: hidden; }
-  :where([data-reveal="photo"]) .photo { scale: 1.08; transition: scale 1.4s var(--ease-out); }
-  :where([data-reveal="photo"].is-in) .photo { scale: 1; }
-  :where([data-reveal="photo"].is-in, .portrait.is-in) .sticker {
+  :where(.reveals [data-reveal="photo"]) { opacity: 1; animation: none; overflow: hidden; }
+  :where(.reveals [data-reveal="photo"]) .photo { scale: 1.08; transition: scale 1.4s var(--ease-out); }
+  :where(.reveals [data-reveal="photo"].is-in) .photo { scale: 1; }
+  :where(.reveals [data-reveal="photo"].is-in, .reveals .portrait.is-in) .sticker {
     animation: slap 0.5s var(--ease-spring) 0.7s backwards;
   }
 
@@ -181,13 +183,11 @@ a.tag:hover,
   @keyframes slap { from { opacity: 0; scale: 1.7; } }
 
 
-  .hero__me { animation: me-in 0.9s var(--ease-spring) 0.1s both; }
   .hero__portrait img { animation: rise 1s var(--ease-out) 0.15s both; }
   .name-tag { animation: tag-swing 1.1s var(--ease-spring) 0.75s backwards; }
   .name-tag__hint { animation: fade 0.6s ease 1.9s both; }
   .hero__scroll svg { animation: bob 1.6s ease-in-out 2s infinite; }
 
-  @keyframes me-in { from { opacity: 0; scale: 0.6; rotate: -12deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
   @keyframes rise { from { opacity: 0; translate: 0 60px; } to { opacity: 1; translate: 0 0; } }
   @keyframes tag-swing {
     from { opacity: 0; translate: -40px -120px; rotate: -38deg; }

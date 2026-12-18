@@ -36,6 +36,16 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 
+/* Read by screen readers and crawlers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 
 .intro { position: relative; overflow: hidden; }
 
@@ -292,14 +302,15 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .hero__col--right { gap: 28px; }
 
-.hero__me {
-  font-family: var(--font-marker);
-  font-size: clamp(96px, 10vw, 150px);
-  line-height: 0.9;
-  margin-bottom: -4px;
-}
-
 .hero__bio { font-size: 14px; line-height: 1.5; max-width: 40ch; }
+.hero__col--pitch { max-width: 460px; }
+.hero__pitch {
+  font-weight: 800;
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.hero__evidence { font-size: 16px; line-height: 1.5; max-width: 40ch; }
 
 .hero__portrait {
   flex: 1 1 420px;
@@ -326,7 +337,6 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   align-items: center;
   gap: 2px;
   box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.45);
-  /* It is the page's <h1>: undo the heading defaults so it looks like the sticker. */
   font-size: 1rem;
   font-weight: 400;
 }
@@ -529,6 +539,16 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
   letter-spacing: -0.045em;
   max-width: 16ch;
 }
+/* Room for the accents and under-dots of Yorùbá names, which otherwise touch the line above. */
+.page-title--accented { line-height: 1.08; }
+/* The conversational line under a page's subject-led <h1>. */
+.page-lede {
+  font-weight: 700;
+  font-size: clamp(20px, 2.2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 30ch;
+}
 
 .split { display: flex; flex-wrap: wrap; gap: 20px 40px; margin-top: 12px; }
 .split p { flex: 1 1 300px; max-width: 44ch; }
@@ -599,6 +619,9 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 }
 .meta-grid dt { font-size: 11px; font-weight: 700; }
 .meta-grid dd { font-size: 14px; }
+.decision { margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.decision > div { padding: clamp(16px, 2vw, 24px); gap: 10px; }
+.decision dd { font-size: 16px; line-height: 1.5; max-width: 46ch; }
 
 .case-hero { padding: clamp(40px, 4vw, 64px) var(--gutter) 0; }
 .case-hero figure { position: relative; }
@@ -672,9 +695,10 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .corner-title {
   font-weight: 800;
   font-size: clamp(56px, 9vw, 140px);
-  line-height: 0.86;
+  line-height: 1.14; /* room for the dot under Ọ, which otherwise sits on the next line */
   letter-spacing: -0.055em;
 }
+.corner-title__sub { display: block; margin-top: 16px; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -0.02em; }
 .corner-lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4; font-weight: 600; max-width: 34ch; }
 .corner-aside { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; }
 
@@ -813,6 +837,7 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .art:hover .work-card__cta { color: var(--accent); }
 
 .samples { border: 1px solid var(--ink); }
+.sample[id] { scroll-margin-top: 24px; }
 .sample {
   display: flex;
   flex-wrap: wrap;
@@ -831,6 +856,9 @@ p, h1, h2, h3, figure, blockquote, dl, dd { margin: 0; }
 .sample--wide { border: 1px solid var(--ink); }
 .sample--wide .sample__img { flex-basis: 520px; width: 520px; aspect-ratio: 16 / 9; }
 
-.teaser-tile { display: block; border: 1px solid var(--ink); overflow: hidden; }
-.teaser-tile img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: scale 0.7s var(--ease-out); }
-.teaser-tile:hover img { scale: 1.05; }
+.teaser-grid .art img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
+
+.stack-copy { display: grid; gap: 1em; max-width: 64ch; }
+.project-figure { padding-bottom: 0; }
+.project-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); }
+.project-figure figcaption { max-width: 72ch; margin-top: 12px; }

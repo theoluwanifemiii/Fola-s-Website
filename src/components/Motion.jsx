@@ -1,11 +1,13 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef } from 'react';
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function MotionManager({ pathname }) {
 
-  useEffect(() => {
+  // A layout effect: html.reveals must land in the same frame the boot cover lifts, or the
+  // prerendered content would show for a frame and then hide before revealing.
+  useLayoutEffect(() => {
     const els = document.querySelectorAll('[data-reveal]');
     els.forEach((el) => {
       if (el.dataset.reveal === 'stagger') {
@@ -17,6 +19,7 @@ export function MotionManager({ pathname }) {
       els.forEach((el) => el.classList.add('is-in'));
       return undefined;
     }
+    document.documentElement.classList.add('reveals');
 
     // A fully clipped "write" note has no visible area to intersect, so watch its parent.
     const targets = new Map();
@@ -61,41 +64,6 @@ export function MotionManager({ pathname }) {
   }, []);
 
   return null;
-}
-
-/** Counts from 0 to `to` once it scrolls into view. */
-export function CountUp({ to, duration = 1200 }) {
-  const ref = useRef(null);
-  const [value, setValue] = useState(reducedMotion() ? to : 0);
-
-  useEffect(() => {
-    if (reducedMotion()) return undefined;
-    const el = ref.current;
-    let raf = 0;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const tick = (now) => {
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-        setValue(Math.round(eased * to));
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to, duration]);
-
-  return (
-    <span ref={ref} aria-label={to.toLocaleString('en-US')}>
-      <span aria-hidden="true">{value.toLocaleString('en-US')}</span>
-    </span>
-  );
 }
 
 /** Renders a sentence so each word rises in turn. */

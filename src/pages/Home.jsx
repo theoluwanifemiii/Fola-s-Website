@@ -2,17 +2,17 @@ import Ghost from '../components/Ghost.jsx';
 import SiteHeader from '../components/SiteHeader.jsx';
 import Marker from '../components/Marker.jsx';
 import WorkCard from '../components/WorkCard.jsx';
-import FooterLine, { COPYRIGHT, EMAIL, CV_URL } from '../components/FooterLine.jsx';
+import FooterLine, { COPYRIGHT, CV_URL } from '../components/FooterLine.jsx';
 import ContactDetails from '../components/ContactDetails.jsx';
 import { Tag, TagList } from '../components/Tags.jsx';
 import { ArrowDown } from '../components/Icons.jsx';
-import usePageTitle from '../components/usePageTitle.js';
 import Ticker from '../components/Ticker.jsx';
 import { Link } from 'react-router-dom';
-import { ARTWORK } from '../data/writing.js';
+import { SAMPLES } from '../data/writing.js';
+import { THISDAY_URL } from '../data/caseStudies.js';
 import { useDraggable, SplitWords } from '../components/Motion.jsx';
 
-const ROLES = ['PRODUCT MANAGER', 'PRODUCT MARKETER', 'OPERATIONS', 'WRITER', '11+ YEARS', 'LAGOS, NIGERIA'];
+const ROLES = ['PRODUCT MANAGER', 'PRODUCT MARKETER', 'OPERATIONS', 'WRITER', 'LAGOS, NIGERIA'];
 const SKILLS = ['GO TO MARKET', 'USER RESEARCH', 'ROADMAPS', 'POSITIONING', 'PROCESS DESIGN', 'STAKEHOLDERS', 'UX WRITING', 'CONTENT STRATEGY'];
 
 function Hero() {
@@ -23,34 +23,41 @@ function Hero() {
       <SiteHeader />
 
       <section className="hero__body">
-        <div className="hero__col">
-          <p className="hero__me">ME</p>
-          <div className="tags" data-reveal="stagger" style={{ '--d': 350 }}>
-            {ROLES.map((r) => <Tag key={r}>{r}</Tag>)}
-            <Link className="tag tag--accent" to="#contact">OPEN TO ROLES</Link>
-          </div>
-          <p className="hero__bio" data-reveal style={{ '--d': 650 }}>
-            i started out in audit and investment research, spent years writing for tech, insurance and finance, then
-            moved deeper into building products. i co-founded vascan and pramie, ran operations at halvest, and today i
-            lead product marketing at medicare supply chain. somewhere in between, i published 14 poetry collections.
+        <div className="hero__col hero__col--pitch">
+          <h1 className="hero__pitch">
+            I help teams understand their customers, launch products and build the operations that keep them running.
+          </h1>
+          <p className="hero__evidence" data-reveal style={{ '--d': 500 }}>
+            At Medicare Supply Chain, I led research with over 100 pharmacies in Abuja and over 100 in Lagos to shape the rollout of a B2B pharmaceutical marketplace.
           </p>
           <div className="tags" data-reveal style={{ '--d': 650 }}>
-            <a className="btn btn--solid" href={`mailto:${EMAIL}`}>EMAIL ME</a>
+            <Link className="btn btn--solid" to="#work">VIEW SELECTED WORK</Link>
             <a className="btn" href={CV_URL} target="_blank" rel="noopener noreferrer">VIEW CV</a>
           </div>
         </div>
 
         <div className="hero__portrait">
           <img src="/img/hero-portrait.png" width="1003" height="884" alt="Fọlábòmí in his fila cap and printed agbada, smiling" />
-          <h1 className="name-tag" ref={tagRef}>
+          <div className="name-tag" ref={tagRef}>
             <span className="name-tag__hello">HELLO!</span>{' '}
             <span className="name-tag__sub">my name is</span>{' '}
             <span className="name-tag__name">FỌLÁBÒMÍ</span>
-          </h1>
+          </div>
           <p className="name-tag__hint" aria-hidden="true">drag me ↓</p>
         </div>
 
         <div className="hero__col hero__col--right" data-reveal="stagger" style={{ '--d': 500, '--step': '120ms' }}>
+          <div className="facts">
+            <div className="tags">
+              {ROLES.map((r) => <Tag key={r} size="sm">{r}</Tag>)}
+              <Link className="tag tag--sm tag--accent" to="#contact">OPEN TO ROLES</Link>
+            </div>
+            <p className="hero__bio">
+              i started out in audit and investment research, spent years writing for tech, insurance and finance, then
+              moved deeper into building products. i co-founded vascan and pramie, ran operations at halvest, and today i
+              lead product marketing at medicare supply chain. somewhere in between, i published 14 poetry collections.
+            </p>
+          </div>
           <div className="facts">
             <h2 className="h-block">EXPERIENCE</h2>
             <p><strong>medicare supply chain</strong> (now)<br />product marketing &amp; app operations</p>
@@ -94,7 +101,7 @@ function SelectedWork() {
           to="/work/medicare"
           tags={['PRODUCT MARKETING', 'USER RESEARCH', 'APP OPS']}
           title="MEDICARE SUPPLY CHAIN"
-          text="taking a b2b pharmaceutical marketplace to market. 100+ pharmacies researched to shape the product and the launch."
+          text="taking a b2b pharmaceutical marketplace to market. research in Abuja and Lagos informed a shared library of 5,000+ products with photos of actual packaging."
           media={
             <div className="work-card__media work-card__media--photo">
               <img src="/img/medicare-poor-timing.jpg" alt="Fọlábòmí presenting a slide titled Reason 7: Poor Timing" style={{ objectPosition: '40% 35%' }} />
@@ -107,7 +114,7 @@ function SelectedWork() {
           to="/work/vascan"
           tags={['CO-FOUNDER', 'PRODUCT OWNERSHIP', 'GROWTH']}
           title="VASCAN"
-          text="four products, one art-tech ecosystem. 150+ businesses, 900+ creatives and 2,500+ artworks on the platform."
+          text="four products, one art-tech ecosystem. 150+ businesses and 2,500+ artworks on the platform, and 1,500+ users on vascan for cre8ives."
           media={
             <div className="work-card__media work-card__media--photo work-card__media--pair">
               <img src="/img/vascan-gallery.jpg" alt="In a vascan t-shirt between two paintings at a gallery" style={{ objectPosition: '50% 55%' }} loading="lazy" />
@@ -120,19 +127,10 @@ function SelectedWork() {
           to="/work/halvest"
           tags={['BUSINESS OPERATIONS', 'PROJECT DELIVERY', 'FINTECH']}
           title="HALVEST"
-          text="a fintech website redesign, run from first requirements to final handover, with leadership and an outside vendor kept in step."
+          text="a web app redesign and the design of Halvest’s first Android and iOS apps. i selected the designer, reviewed customer-facing copy and led the handover."
           media={
-            <div className="work-card__media">
-              <Ghost>HALVEST</Ghost>
-              <div className="flow">
-                {['REQUIREMENTS', 'VENDORS', 'REVIEWS'].map((step) => (
-                  <span key={step} style={{ display: 'contents' }}>
-                    <span className="tile">{step}</span>
-                    <span className="flow__arrow" aria-hidden="true">→</span>
-                  </span>
-                ))}
-                <span className="tile tile--solid">DELIVERED</span>
-              </div>
+            <div className="work-card__media work-card__media--photo">
+              <img src="/img/halvest-web-app.jpg" alt="Halvest web app with separate entry points for individuals and businesses" loading="lazy" />
             </div>
           }
         />
@@ -174,6 +172,36 @@ function SelectedWork() {
   );
 }
 
+const sample = (id) => {
+  const found = SAMPLES.flatMap((g) => g.items).find((item) => item.id === id);
+  if (!found) throw new Error(`No writing sample with id "${id}"`);
+  return found;
+};
+
+// One sample per kind, each opening the sample itself.
+const WRITING_PREVIEWS = [
+  { ...sample('etap-car-insurance'), label: 'ETAP · INSURANCE AD', to: '/writing#etap-car-insurance', cta: 'SEE THE AD' },
+  { ...sample('vascan-cre8ives-launch'), label: 'VASCAN · LAUNCH EMAIL', to: '/writing#vascan-cre8ives-launch', cta: 'SEE THE EMAIL' },
+  { ...sample('thisday-vascan'), label: 'THISDAY · PUBLISHED FEATURE', href: THISDAY_URL, cta: 'READ IT ON THISDAY' },
+];
+
+function WritingPreview({ item }) {
+  const content = (
+    <>
+      <img src={`/img/writing/${item.img}.jpg`} alt={item.alt} width="1000" height={item.wide ? item.height : 1000} loading="lazy" />
+      <div className="art__body">
+        <p className="eyebrow">{item.label}</p>
+        <h3 className="h-card">{item.title}</h3>
+        <p className="body-sm">“{item.quote}”</p>
+        <p className="work-card__cta">{item.cta} <span className="arrow">→</span></p>
+      </div>
+    </>
+  );
+  return item.to
+    ? <Link className="art" to={item.to}>{content}</Link>
+    : <a className="art" href={item.href} target="_blank" rel="noopener noreferrer">{content}</a>;
+}
+
 function WritingTeaser() {
   return (
     <section id="writing" className="section section--rule">
@@ -183,15 +211,11 @@ function WritingTeaser() {
           <h2 className="display" style={{ fontSize: 'clamp(48px, 7vw, 108px)' }} data-reveal>COPYWRITING</h2>
         </div>
         <p className="section-head__note" data-reveal style={{ '--d': 150 }}>
-          campaigns, explainers, newsletters and launch emails for insurance, fintech and art-tech. nine samples, with the original posts to match.
+          campaigns, explainers, newsletters and launch emails for insurance, fintech and art-tech. three to start, and nine samples in the full portfolio, with the original posts to match.
         </p>
       </div>
-      <div className="grid-cards teaser-grid" style={{ '--min': '200px', '--gap': '12px', '--step': '100ms' }} data-reveal="stagger">
-        {ARTWORK.map((a) => (
-          <Link key={a.img} to="/writing" className="teaser-tile" aria-label={a.title}>
-            <img src={`/img/writing/${a.img}.jpg`} alt="" width="1000" height="1000" loading="lazy" />
-          </Link>
-        ))}
+      <div className="grid-cards teaser-grid" style={{ '--min': '260px', '--gap': '20px', '--step': '100ms' }} data-reveal="stagger">
+        {WRITING_PREVIEWS.map((item) => <WritingPreview key={item.id} item={item} />)}
       </div>
       <div className="tags" style={{ marginTop: 28 }}>
         <Link className="btn btn--solid" to="/writing">SEE THE COPYWRITING PORTFOLIO <span className="arrow">&nbsp;→</span></Link>
@@ -226,7 +250,6 @@ function Contact() {
 }
 
 export default function Home() {
-  usePageTitle('Fọlábòmí · Product, marketing & operations');
   return (
     <>
       <Hero />
